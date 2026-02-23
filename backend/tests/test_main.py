@@ -23,17 +23,20 @@ def test_release_notes_endpoint() -> None:
 
     payload = response.json()
     assert "generated_at" in payload
-    assert len(payload["items"]) == 3
+    assert len(payload["items"]) == 6
     assert {item["id"] for item in payload["items"]} == {
-        "sonarcloud",
-        "jfrog",
-        "azure-devops",
+        "sonarcloud-2026-02",
+        "jfrog-saas-7-137-0",
+        "jfrog-saas-7-136-0",
+        "jfrog-saas-7-135-0",
+        "azure-devops-services-sprint-269",
+        "azure-devops-services-sprint-268",
     }
 
 
 def test_acknowledge_release_note() -> None:
     response = client.post(
-        "/api/release-notes/sonarcloud/ack",
+        "/api/release-notes/sonarcloud-2026-02/ack",
         json={"decision": "acknowledged_no_action"},
     )
     assert response.status_code == 200

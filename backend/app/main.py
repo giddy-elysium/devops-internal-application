@@ -18,6 +18,7 @@ app.add_middleware(
 
 class ReleaseNote(BaseModel):
     id: str
+    tool_id: str
     tool_name: str
     version: str
     published_at: str
@@ -38,7 +39,8 @@ class AcknowledgeRequest(BaseModel):
 
 _RELEASE_NOTES: list[ReleaseNote] = [
     ReleaseNote(
-        id="sonarcloud",
+        id="sonarcloud-2026-02",
+        tool_id="sonarcloud",
         tool_name="SonarCloud Release Notes",
         version="February 2026 Update",
         published_at="2026-02-12",
@@ -52,31 +54,78 @@ _RELEASE_NOTES: list[ReleaseNote] = [
         review_status="pending",
     ),
     ReleaseNote(
-        id="jfrog",
+        id="jfrog-saas-7-137-0",
+        tool_id="jfrog",
         tool_name="JFrog Artifactory Platform Release Notes",
-        version="7.104.x",
-        published_at="2026-02-05",
-        summary="Repository management improvements and enhanced access token controls.",
+        version="7.137.0 (SaaS)",
+        published_at="2026-02-17",
+        summary="Cloud release with package management and security workflow improvements.",
         highlights=[
-            "Improved repository replication troubleshooting visibility.",
-            "Access token policy controls expanded for service identities.",
-            "Performance improvements for metadata-heavy artifact searches.",
+            "Operational and usability refinements across package workflows.",
+            "Security and performance updates for SaaS-hosted environments.",
+            "Fixes for reliability and platform consistency.",
         ],
-        source_url="https://jfrog.com/help/r/jfrog-release-information",
+        source_url="https://jfrog.com/help/r/jfrog-release-information/artifactory-7.137.0-saas",
         review_status="pending",
     ),
     ReleaseNote(
-        id="azure-devops",
-        tool_name="Azure DevOps Release Notes",
-        version="Sprint 250",
+        id="jfrog-saas-7-136-0",
+        tool_id="jfrog",
+        tool_name="JFrog Artifactory Platform Release Notes",
+        version="7.136.0 (SaaS)",
         published_at="2026-02-10",
-        summary="Pipeline and boards usability updates with improved auditability.",
+        summary="Cloud update focused on stability, security posture, and operational quality.",
         highlights=[
-            "Pipeline run summaries now include richer environment diagnostics.",
-            "Boards filtering and saved views have improved responsiveness.",
-            "Audit events expanded for release approvals and policy changes.",
+            "Bug fixes and maintenance updates for SaaS operations.",
+            "Platform hardening and reliability improvements.",
+            "General release quality enhancements.",
         ],
-        source_url="https://learn.microsoft.com/azure/devops/release-notes/",
+        source_url="https://jfrog.com/help/r/jfrog-release-information/artifactory-7.136.0-saas",
+        review_status="pending",
+    ),
+    ReleaseNote(
+        id="jfrog-saas-7-135-0",
+        tool_id="jfrog",
+        tool_name="JFrog Artifactory Platform Release Notes",
+        version="7.135.0 (SaaS)",
+        published_at="2026-01-27",
+        summary="Cloud release centered on incremental platform and package ecosystem updates.",
+        highlights=[
+            "SaaS platform updates for better day-to-day operability.",
+            "Quality improvements and defect fixes.",
+            "Ongoing performance and lifecycle refinements.",
+        ],
+        source_url="https://jfrog.com/help/r/jfrog-release-information/artifactory-7.135.0-saas",
+        review_status="pending",
+    ),
+    ReleaseNote(
+        id="azure-devops-services-sprint-269",
+        tool_id="azure-devops",
+        tool_name="Azure DevOps Services Release Notes",
+        version="Sprint 269",
+        published_at="2026-01-27",
+        summary="Services sprint update with improvements across planning and delivery workflows.",
+        highlights=[
+            "Latest sprint capabilities for Azure DevOps Services subscribers.",
+            "Incremental usability and workflow updates.",
+            "Service-level refinements delivered through sprint cadence.",
+        ],
+        source_url="https://learn.microsoft.com/en-us/azure/devops/release-notes/2026/sprint-269-update",
+        review_status="pending",
+    ),
+    ReleaseNote(
+        id="azure-devops-services-sprint-268",
+        tool_id="azure-devops",
+        tool_name="Azure DevOps Services Release Notes",
+        version="Sprint 268",
+        published_at="2026-01-14",
+        summary="Services sprint release with planning, boards, and development experience updates.",
+        highlights=[
+            "Sprint-based feature additions and service improvements.",
+            "Enhancements intended to streamline team execution.",
+            "Continuous delivery of Azure DevOps Services updates.",
+        ],
+        source_url="https://learn.microsoft.com/en-us/azure/devops/release-notes/2026/sprint-268-update",
         review_status="pending",
     ),
 ]

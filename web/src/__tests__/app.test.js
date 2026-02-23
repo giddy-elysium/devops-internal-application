@@ -8,6 +8,7 @@ describe('renderApp', () => {
     expect(html).toContain('DevOps Command Center')
     expect(html).toContain('Welcome')
     expect(html).toContain('Team Calendar')
+    expect(html).toContain('Teams')
     expect(html).toContain('Project 3 (Placeholder)')
   })
 })

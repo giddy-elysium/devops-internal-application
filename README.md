@@ -18,8 +18,8 @@ DevOps-first internal portal with:
 ### 2) Monitoring (Release Notes Adoption)
 - Reads release notes from backend API for:
   - SonarCloud
-  - JFrog Artifactory Platform
-  - Azure DevOps
+  - JFrog Artifactory SaaS (2026 entries)
+  - Azure DevOps Services (Sprint 268 + Sprint 269)
 - Review workflows:
   - Acknowledge release note
   - TODO placeholder button for raising a work item
@@ -40,7 +40,16 @@ DevOps-first internal portal with:
 - Filter by society and event type
 - Persistent data in browser `localStorage`
 
-### 4) Project 3 Placeholder
+### 4) Teams
+- Create expandable scrum teams
+- Add members with:
+  - Name
+  - Title
+  - Owner designation
+  - Drag-and-drop image upload
+- Team/member data persists in browser `localStorage`
+
+### 5) Project 3 Placeholder
 - Reserved page for your next internal module
 
 ## Tech Stack
