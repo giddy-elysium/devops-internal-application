@@ -1,10 +1,49 @@
 # DevOps Internal Application
 
-Internal application scaffold with:
-- FastAPI backend
-- JavaScript frontend powered by Vite + Tailwind + Babel + Jest
+DevOps-first internal portal with:
+- FastAPI backend APIs
+- JavaScript frontend (Vite + Tailwind + Jest)
 
-## Tech stack
+## What It Does
+
+### 1) Welcome (DevOps Command Center)
+- Landing page with DevOps-first messaging
+- Quick tiles for current and upcoming capabilities
+- Includes roadmap placeholders:
+  - Change Risk Board
+  - Incident Readiness
+  - Pipeline Health
+  - Self-Service Catalog
+
+### 2) Monitoring (Release Notes Adoption)
+- Reads release notes from backend API for:
+  - SonarCloud
+  - JFrog Artifactory Platform
+  - Azure DevOps
+- Review workflows:
+  - Acknowledge release note
+  - TODO placeholder button for raising a work item
+- Optimization features:
+  - Search filter
+  - Tool filter
+  - Status filter
+  - Refresh button
+  - Acknowledge all visible (filtered) notes
+  - Summary stats (pending / acknowledged / work items)
+
+### 3) Team Calendar
+- Monthly calendar view
+- Add, edit, delete events
+- Event metadata:
+  - Society
+  - Event type
+- Filter by society and event type
+- Persistent data in browser `localStorage`
+
+### 4) Project 3 Placeholder
+- Reserved page for your next internal module
+
+## Tech Stack
 
 ### Backend
 - FastAPI
@@ -18,7 +57,7 @@ Internal application scaffold with:
 - Babel
 - Jest
 
-## Repository structure
+## Repository Structure
 
 ```text
 .
@@ -31,12 +70,8 @@ Internal application scaffold with:
 |   |-- requirements-dev.txt
 |   `-- requirements.txt
 |-- web/
-|   |-- babel.config.cjs
 |   |-- index.html
-|   |-- jest.config.cjs
 |   |-- package.json
-|   |-- postcss.config.cjs
-|   |-- tailwind.config.cjs
 |   |-- vite.config.js
 |   `-- src/
 |       |-- app.js
@@ -44,7 +79,7 @@ Internal application scaffold with:
 |       |-- styles.css
 |       `-- __tests__/
 |           `-- app.test.js
-|-- LICENSE
+|-- .gitignore
 `-- README.md
 ```
 
@@ -53,13 +88,11 @@ Internal application scaffold with:
 - Python 3.11+
 - Node.js 24 LTS+ (includes npm)
 
-On Windows, if you install Node during the session and `npm` is still "not recognized", open a new terminal and retry.
+## Run Locally
 
-## Local setup and run
+Use two terminals.
 
-Use two terminals so backend and frontend can run together.
-
-### 1) Backend (FastAPI)
+### Backend
 
 #### Windows PowerShell
 ```powershell
@@ -80,10 +113,10 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Backend URLs:
-- API root: `http://127.0.0.1:8000/`
-- Health check: `http://127.0.0.1:8000/health`
+- `http://127.0.0.1:8000/`
+- `http://127.0.0.1:8000/health`
 
-### 2) Frontend (Vite)
+### Frontend
 
 ```bash
 cd web
@@ -94,7 +127,7 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 Frontend URL:
 - `http://127.0.0.1:5173`
 
-## Tests
+## Testing
 
 ### Backend tests
 ```bash
@@ -108,12 +141,8 @@ cd web
 npm test -- --runInBand
 ```
 
-## Verified working (local)
+## Current Status
 
-The following were executed successfully:
-- Backend tests: `2 passed`
-- Backend server responded:
-  - `GET /health -> {"status":"ok"}`
-  - `GET / -> {"message":"DevOps Internal Application API"}`
-- Frontend tests: `1 passed`
-- Frontend dev server returned HTTP 200 on `http://127.0.0.1:5173`
+- Backend tests: passing
+- Frontend tests: passing
+- Local backend and frontend startup validated
