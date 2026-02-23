@@ -1,94 +1,119 @@
 # DevOps Internal Application
 
-Internal application scaffold with a **FastAPI backend** and a **JavaScript frontend** powered by **Vite**, **Tailwind CSS**, **Babel**, and **Jest**.
+Internal application scaffold with:
+- FastAPI backend
+- JavaScript frontend powered by Vite + Tailwind + Babel + Jest
 
-## Stack
+## Tech stack
 
 ### Backend
-- FastAPI (Python API framework)
-- Uvicorn (ASGI server)
-- Pytest (test runner)
+- FastAPI
+- Uvicorn
+- Pytest
 
 ### Frontend
 - JavaScript (no TypeScript)
-- Vite (build tooling + dev server)
-- Tailwind CSS (utility-first styling)
-- Babel (transpilation for test/runtime compatibility)
-- Jest (unit testing)
+- Vite
+- Tailwind CSS
+- Babel
+- Jest
 
 ## Repository structure
 
 ```text
 .
-├── backend/
-│   ├── app/
-│   │   ├── __init__.py
-│   │   └── main.py
-│   ├── tests/
-│   │   └── test_main.py
-│   ├── requirements-dev.txt
-│   └── requirements.txt
-├── web/
-│   ├── babel.config.cjs
-│   ├── index.html
-│   ├── jest.config.cjs
-│   ├── package.json
-│   ├── postcss.config.cjs
-│   ├── src/
-│   │   ├── app.js
-│   │   ├── main.js
-│   │   ├── styles.css
-│   │   └── __tests__/
-│   │       └── app.test.js
-│   ├── tailwind.config.cjs
-│   └── vite.config.js
-├── LICENSE
-└── README.md
+|-- backend/
+|   |-- app/
+|   |   |-- __init__.py
+|   |   `-- main.py
+|   |-- tests/
+|   |   `-- test_main.py
+|   |-- requirements-dev.txt
+|   `-- requirements.txt
+|-- web/
+|   |-- babel.config.cjs
+|   |-- index.html
+|   |-- jest.config.cjs
+|   |-- package.json
+|   |-- postcss.config.cjs
+|   |-- tailwind.config.cjs
+|   |-- vite.config.js
+|   `-- src/
+|       |-- app.js
+|       |-- main.js
+|       |-- styles.css
+|       `-- __tests__/
+|           `-- app.test.js
+|-- LICENSE
+`-- README.md
 ```
 
-## Quickstart
+## Prerequisites
 
-### Backend (FastAPI)
+- Python 3.11+
+- Node.js 24 LTS+ (includes npm)
 
-```bash
+On Windows, if you install Node during the session and `npm` is still "not recognized", open a new terminal and retry.
+
+## Local setup and run
+
+Use two terminals so backend and frontend can run together.
+
+### 1) Backend (FastAPI)
+
+#### Windows PowerShell
+```powershell
 cd backend
 python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Backend API: `http://localhost:8000`
+#### macOS/Linux
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
 
-### Frontend (Vite + Tailwind)
+Backend URLs:
+- API root: `http://127.0.0.1:8000/`
+- Health check: `http://127.0.0.1:8000/health`
+
+### 2) Frontend (Vite)
 
 ```bash
 cd web
 npm install
-npm run dev
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Frontend app: `http://localhost:5173`
+Frontend URL:
+- `http://127.0.0.1:5173`
 
-## Testing
+## Tests
 
-### Backend tests (Pytest)
-
+### Backend tests
 ```bash
 cd backend
-pytest
+python -m pytest
 ```
 
-### Frontend tests (Jest)
-
+### Frontend tests
 ```bash
 cd web
-npm test
+npm test -- --runInBand
 ```
 
-## First work item
+## Verified working (local)
 
-- [x] Create a web app scaffold with project-level documentation.
-- [x] Align scaffold with required stack:
-  - FastAPI + Pytest (backend)
-  - JavaScript + Vite + Tailwind + Babel + Jest (frontend)
+The following were executed successfully:
+- Backend tests: `2 passed`
+- Backend server responded:
+  - `GET /health -> {"status":"ok"}`
+  - `GET / -> {"message":"DevOps Internal Application API"}`
+- Frontend tests: `1 passed`
+- Frontend dev server returned HTTP 200 on `http://127.0.0.1:5173`

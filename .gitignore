@@ -1,3 +1,28 @@
 
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# Python virtual environments
+.venv/
+venv/
+backend/.venv/
+
+# Python tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node dependencies and build output
+node_modules/
+web/node_modules/
+dist/
+web/dist/
+
+# Logs and editor/OS files
+*.log
+.DS_Store
+Thumbs.db
