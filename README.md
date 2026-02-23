@@ -9,11 +9,6 @@ DevOps-first internal portal with:
 ### 1) Welcome (DevOps Command Center)
 - Landing page with DevOps-first messaging
 - Quick tiles for current and upcoming capabilities
-- Includes roadmap placeholders:
-  - Change Risk Board
-  - Incident Readiness
-  - Pipeline Health
-  - Self-Service Catalog
 
 ### 2) Monitoring (Release Notes Adoption)
 - Reads release notes from backend API for:
@@ -41,15 +36,52 @@ DevOps-first internal portal with:
 - Persistent data in browser `localStorage`
 
 ### 4) Teams
-- Create expandable scrum teams
+- Top controls:
+  - All Teams count + filtering
+  - Create Team
+- Left-side team list actions:
+  - Expand
+  - Edit
+  - Delete
+- Expand one team into a full hierarchy view on the right
 - Add members with:
   - Name
-  - Title
+  - Role (optional)
   - Owner designation
   - Drag-and-drop image upload
 - Team/member data persists in browser `localStorage`
 
-### 5) Project 3 Placeholder
+### 5) Desk Booking
+- Visual office layout with 3 selectable floors
+- Interactive floor-plan diagram
+- 20 hot desks per floor, click-to-book by date
+- 1 permanent desk per floor (not bookable)
+- 1 device room per floor with 3 bookable instruments
+- Hoverable info icon behavior for desks and lab devices
+- Color coding:
+  - Green: available
+  - Red: booked
+  - Grey: permanent desk
+- Hover cards with image + infographic for devices
+- Direct jump to Asset Register
+- Booking data persists in browser `localStorage`
+
+### 6) Asset Register
+- Draft instrument catalog
+- Includes owner, serial/model, location, condition, and calibration date
+- Linked from equipment rooms in Desk Booking
+
+### 7) DORA Metrics
+- DevOps performance snapshot cards:
+  - Deployment frequency
+  - Lead time for changes
+  - Change failure rate
+  - Mean time to restore
+- Includes:
+  - Pipeline SLO
+  - Security vulnerability score
+
+### 8) Project 3 Placeholder
 - Reserved page for your next internal module
 
 ## Tech Stack
